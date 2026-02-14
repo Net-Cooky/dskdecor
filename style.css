@@ -394,6 +394,12 @@ body {
     box-shadow: 0 20px 60px rgba(58, 54, 50, 0.15);
 }
 
+.hero-image-main .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .hero-image-secondary {
     position: absolute;
     bottom: -3rem;
@@ -409,6 +415,12 @@ body {
     overflow: hidden;
     box-shadow: 0 20px 60px rgba(58, 54, 50, 0.2);
     border: 4px solid var(--warm-white);
+}
+
+.hero-image-secondary .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .image-label {
@@ -640,12 +652,24 @@ body {
     cursor: pointer;
 }
 
+/* Collection Images */
 .collection-image {
     width: 100%;
     aspect-ratio: 3/4;
     position: relative;
     overflow: hidden;
     border-radius: 2px;
+}
+
+.collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.collection-item:hover .collection-image img {
+    transform: scale(1.05);
 }
 
 .collection-overlay {
@@ -807,6 +831,18 @@ body {
     width: 100%;
     aspect-ratio: 4/3;
     border-radius: 2px;
+    overflow: hidden;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.service-block:hover .service-image img {
+    transform: scale(1.05);
 }
 
 .service-placeholder {
