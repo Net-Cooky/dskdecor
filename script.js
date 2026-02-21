@@ -124,40 +124,42 @@ if (collectionsScroll) {
     // The CSS already handles smooth scrolling with scroll-snap
 }
 
-// Form submission
+// Form submission with mailto
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        const submitBtn = contactForm.querySelector('.submit-btn');
-        const originalHTML = submitBtn.innerHTML;
+        // Get form data
+        const formData = new FormData(contactForm);
+        const name = formData.get('name');
+        const email = formData.get('email');
+        const company = formData.get('company') || 'Not provided';
+        const country = formData.get('country') || 'Not provided';
+        const inquiryType = formData.get('inquiryType');
+        const message = formData.get('message');
         
-        submitBtn.innerHTML = '<span>Sending...</span>';
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.6';
+        // Build email subject and body
+        const subject = `Inquiry: ${inquiryType} - ${name}`;
+        const body = `Name: ${name}
+Email: ${email}
+Company: ${company}
+Country: ${country}
+Inquiry Type: ${inquiryType}
+
+Message:
+${message}`;
         
-        // Simulate form submission
+        // Create mailto link
+        const mailtoLink = `mailto:decordsk@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        
+        // Open email client
+        window.location.href = mailtoLink;
+        
+        // Reset form after a short delay
         setTimeout(() => {
-            submitBtn.innerHTML = '<span>Message Sent ✓</span>';
-            submitBtn.style.background = 'var(--sage)';
-            
-            setTimeout(() => {
-                submitBtn.innerHTML = originalHTML;
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
-                submitBtn.style.background = '';
-                contactForm.reset();
-            }, 3000);
-        }, 1500);
-        
-        // In production, send to backend:
-        // const formData = new FormData(contactForm);
-        // fetch('/api/contact', {
-        //     method: 'POST',
-        //     body: formData
-        // }).then(response => response.json())
-        //   .then(data => console.log(data));
+            contactForm.reset();
+        }, 500);
     });
 }
 
